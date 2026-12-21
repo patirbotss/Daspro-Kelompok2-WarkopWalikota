@@ -18,4 +18,3 @@ def garis():
 def bersih():
   print("\033[2J\033[H", end="", flush=True) #supaya mengalihkan yang sedang berjalan agar tidak berantakan
 
-tes
