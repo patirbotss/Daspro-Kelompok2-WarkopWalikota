@@ -59,26 +59,26 @@ def pesanan(ishak_kode, ishak_menu, ishak_kategori, ishak_harga, ishak_stok):
                           pesanan[ishak_index] = pesanan[ishak_index] + ishak_porsi_int
                           print("Pesanan ditambahkan")
 
-    ishak_total_porsi = 0
-    for ishak_i in range(4):
-        ishak_total_porsi = ishak_total_porsi + pesanan[ishak_index]
+  ishak_total_porsi = 0
+  for ishak_i in range(4):
+      ishak_total_porsi = ishak_total_porsi + pesanan[ishak_index]
 
-    if ishak_total_porsi == 0:
-        print("Belum ada menu yang di pesan...")
-        return pesanan
+  if ishak_total_porsi == 0:
+      print("Belum ada menu yang di pesan...")
+      return pesanan
 
-    ishak_konfirmasi = input("Konfirmasi pesanan? (y/t)? : ").strip().lower()
+  ishak_konfirmasi = input("Konfirmasi pesanan? (y/t)? : ").strip().lower()
 
-    if ishak_konfirmasi == "y":
-        for ishak_i in range(4):
-            ishak_stok[ishak_i] = ishak_stok[ishak_i] - pesanan[ishak_i]
-        print("Pesanan telah dikonfirmasi, Silahkan menunggu")
-    else:
-        for ishak_i in range(4):
-            pesanan = 0
-        print("Pesanan dibatalkan.")
+  if ishak_konfirmasi == "y":
+      for ishak_i in range(4):
+          ishak_stok[ishak_i] = ishak_stok[ishak_i] - pesanan[ishak_i]
+      print("Pesanan telah dikonfirmasi, Silahkan menunggu")
+  else:
+      for ishak_i in range(4):
+          pesanan = 0
+      print("Pesanan dibatalkan.")
 
-    return pesanan
+  return pesanan
 
 
 
