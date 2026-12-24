@@ -53,6 +53,14 @@ def pesanan(ishak_kode, ishak_menu, ishak_kategori, ishak_harga, ishak_stok):
                   else:
                       ishak_sisa_stok = ishak_stok[ishak_index] - pesanan[ishak_index]
 
+                      if ishak_porsi_int > ishak_sisa_stok:
+                          print("Stok tidak cukup, yang tersedia hanya" + str(ishak_sisa_stok))
+                      else:
+                          pesanan[ishak_index] = pesanan[ishak_index] + ishak_porsi_int
+                          print("Pesanan ditambahkan")
+
+
+
 
 
 
