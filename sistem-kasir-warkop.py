@@ -102,7 +102,13 @@ def bintang_diskon_biaya(bintang_subtotal, bintang_total_porsi, bintang_pisang_e
   
     return [bintang_diskon_khusus, bintang_diskon_voucher, [bintang_subtotal_setelah_diskon], [bintang_pajak_pb1, bintang_total_bayar]]
     
+def dzakwan_cek_voucher(dzakwan_kode_voucher, dzakwan_nama_pelanggan, dzakwan_digit_akhir_nim):
+    if len(dzakwan_kode_voucher) != 8:
+        return False
 
+    dzakwan_tiga_huruf_nama = dzakwan_nama_pelanggan[-3:].upper()
+    dzakwan_tiga_huruf_voucher = dzakwan_kode_voucher[:3]
+    dzakwan_dua_angka_voucher = dzakwan_kode_voucher[-2:]
 
 
 
