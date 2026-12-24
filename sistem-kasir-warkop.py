@@ -43,6 +43,20 @@ def pesanan(ishak_kode, ishak_menu, ishak_kategori, ishak_harga, ishak_stok):
               ishak_index = ishak_kode - 1
               ishak_porsi = input("Jumlah Porsi : ").strip()
 
+              if not ishak_porsi.isdigit():
+                  print("tidak valid, Input harus angka!")
+              else:
+                  ishak_porsi_int = int(ishak_porsi)
+
+                  if ishak_porsi_int <= 0:
+                      print("Porsi harus lebih dari nol")
+                  else:
+                      ishak_sisa_stok = ishak_stok[ishak_index] - pesanan[ishak_index]
+
+
+
+
+
 
 
 
