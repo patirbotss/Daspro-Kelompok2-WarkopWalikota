@@ -130,9 +130,9 @@ def dzakwan_cek_voucher(dzakwan_kode_voucher, dzakwan_nama_pelanggan, dzakwan_di
     else:
         dzakwan_selisih_angka = dzakwan_angka_kedua - dzakwan_angka_pertama
 
-  if dzakwan_selisih_angka == dzakwan_digit_akhir_nim:
-        return True
-    else:
-        return False
+    if dzakwan_selisih_angka == dzakwan_digit_akhir_nim:
+          return True
+      else:
+          return False
                                                         
                                                         
