@@ -59,6 +59,21 @@ def pesanan(ishak_kode, ishak_menu, ishak_kategori, ishak_harga, ishak_stok):
                           pesanan[ishak_index] = pesanan[ishak_index] + ishak_porsi_int
                           print("Pesanan ditambahkan")
 
+    ishak_total_porsi = 0
+    for ishak_i in range(4):
+        ishak_total_porsi = ishak_total_porsi + pesanan[ishak_index]
+
+    if ishak_total_porsi == 0:
+        print("Belum ada menu yang di pesan...")
+        return pesanan
+
+
+
+
+
+
+
+
 
 
 
