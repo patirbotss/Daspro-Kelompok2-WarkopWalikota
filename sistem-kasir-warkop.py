@@ -116,7 +116,11 @@ def dzakwan_cek_voucher(dzakwan_kode_voucher, dzakwan_nama_pelanggan, dzakwan_di
     if dzakwan_tiga_huruf_voucher != dzakwan_tiga_huruf_nama:
         return False
 
+    if not dzakwan_tiga_huruf_voucher.isalpha() or not dzakwan_tiga_huruf_voucher.isupper():
+        return False
 
+    if not dzakwan_dua_angka_voucher.isdigit():
+        return False
 
 
 
