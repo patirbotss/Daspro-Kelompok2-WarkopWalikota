@@ -80,7 +80,11 @@ def pesanan(ishak_kode, ishak_menu, ishak_kategori, ishak_harga, ishak_stok):
 
   return pesanan
 
-
+def bintang_diskon_biaya(bintang_subtotal, bintang_total_porsi, bintang_pisang_epe, bintang_voucher_valid):
+    if bintang_total_porsi >=4: 
+        bintang_diskon_khusus = 8000
+    else:
+        bintang_diskon_khusus = 0
 
 
 
