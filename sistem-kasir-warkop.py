@@ -99,6 +99,7 @@ def bintang_diskon_biaya(bintang_subtotal, bintang_total_porsi, bintang_pisang_e
         bintang_pajak_pb1 = bintang_subtotal_setelah_diskon * 5 // 100
 
     bintang_total_bayar = bintang_subtotal_setelah_diskon + bintang_pajak_pb1 - bintang_diskon_voucher
+  
     return [bintang_diskon_khusus, bintang_diskon_voucher, [bintang_subtotal_setelah_diskon], [bintang_pajak_pb1, bintang_total_bayar]]
     
 
