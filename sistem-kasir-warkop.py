@@ -124,7 +124,10 @@ def dzakwan_cek_voucher(dzakwan_kode_voucher, dzakwan_nama_pelanggan, dzakwan_di
 dzakwan_angka_pertama = int(dzakwan_dua_angka_voucher[0])
     dzakwan_angka_kedua = int(dzakwan_dua_angka_voucher[1])
 
-
+    if dzakwan_angka_pertama >= dzakwan_angka_kedua:
+        dzakwan_selisih_angka = dzakwan_angka_pertama - dzakwan_angka_kedua
+    else:
+        dzakwan_selisih_angka = dzakwan_angka_kedua - dzakwan_angka_pertama
 
  
                                                         
