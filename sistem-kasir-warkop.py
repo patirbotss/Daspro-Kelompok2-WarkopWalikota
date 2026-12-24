@@ -29,6 +29,25 @@ def pesanan(ishak_kode, ishak_menu, ishak_kategori, ishak_harga, ishak_stok):
       print("0. Order selesai")
       ishak_pilihan = input("pilih berdasarkan angka (1/2/3/4/0) : ")
 
+      if not ishak_pilihan.isdigit():
+          bersih()
+          print("tidak valid, Input harus angka!")
+      else:
+          ishak_kode = int(ishak_pilihan)
+
+          if ishak_kode == 0:
+              ishak_selesai = True
+          elif ishak_kode > 4:
+              print("Tidak tersedia")
+          else:
+              ishak_index = ishak_kode - 1
+              ishak_porsi = input("Jumlah Porsi : ").strip()
+
+
+
+
+
+
 
  
                                                         
