@@ -110,6 +110,11 @@ def dzakwan_cek_voucher(dzakwan_kode_voucher, dzakwan_nama_pelanggan, dzakwan_di
     dzakwan_tiga_huruf_voucher = dzakwan_kode_voucher[:3]
     dzakwan_dua_angka_voucher = dzakwan_kode_voucher[-2:]
 
+    if len(dzakwan_tiga_huruf_nama) != 3 or not dzakwan_tiga_huruf_nama.isalpha():
+        return False
+
+    if dzakwan_tiga_huruf_voucher != dzakwan_tiga_huruf_nama:
+        return False
 
 
 
