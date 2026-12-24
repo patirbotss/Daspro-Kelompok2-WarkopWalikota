@@ -121,7 +121,8 @@ def dzakwan_cek_voucher(dzakwan_kode_voucher, dzakwan_nama_pelanggan, dzakwan_di
 
     if not dzakwan_dua_angka_voucher.isdigit():
         return False
-
+dzakwan_angka_pertama = int(dzakwan_dua_angka_voucher[0])
+    dzakwan_angka_kedua = int(dzakwan_dua_angka_voucher[1])
 
 
 
