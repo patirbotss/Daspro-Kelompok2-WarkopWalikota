@@ -129,6 +129,9 @@ dzakwan_angka_pertama = int(dzakwan_dua_angka_voucher[0])
     else:
         dzakwan_selisih_angka = dzakwan_angka_kedua - dzakwan_angka_pertama
 
- 
+  if dzakwan_selisih_angka == dzakwan_digit_akhir_nim:
+        return True
+    else:
+        return False
                                                         
                                                         
