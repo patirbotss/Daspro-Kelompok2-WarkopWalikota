@@ -15,19 +15,21 @@ stok = [10, 8, 5, 12]
 def garis():
   print("-------------------------------------------------------------------------------------")
 
-def bersih():
-  print("\033[2J\033[H", end="", flush=True) #supaya mengalihkan yang sedang berjalan agar tidak berantakan
+  def pesanan(ishak_kode, ishak_menu, ishak_kategori, ishak_harga, ishak_stok):
+    pesanan = [0,0,0,0]
+    ishak_selesai = False
 
-def pesanan(ishak_kode, ishak_menu, ishak_kategori, ishak_harga, 
-            pesanan = [0,0,0,0]
-            ishak_selesai = False
+    while ishak_selesai == False:
+        garis()
+        print("MENUNYA")
+        garis()
+        for ishak_i in range(4):
+            print(f"{ishak_i + 1}. {ishak_menu[ishak_i]:<35} | {ishak_kategori[ishak_i]:<25} | {ishak_harga[ishak_i]:<10} | {ishak_stok[ishak_i]:<10}")
+            garis() 
+        print("0. Order selesai")
+        ishak_pilihan = input("pilih berdasarkan angka (1/2/3/4/0) : ")
 
-while ishak_selesai == False:
-  garis()
-  print("MENUNYA")
-  garis()
-  for ishak_i in range(4):
-    print(f"(ishak_i + 1). {ishak_menu[ishak_i]:<35} | {ishak_garis()
-    print("0, Order selesai")
+
+ 
                                                         
                                                         
