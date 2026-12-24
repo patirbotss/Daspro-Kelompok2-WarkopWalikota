@@ -86,15 +86,21 @@ def bintang_diskon_biaya(bintang_subtotal, bintang_total_porsi, bintang_pisang_e
     else:
         bintang_diskon_khusus = 0
 
+    if bintang_voucher_valid == True:
+        bintang_diskon_voucher = 5000
+    else:
+        bintang_diskon_voucher = 0
 
+    bintang_subtotal_setelah_diskon = bintang_subtotal - bintang_diskon_khusus
 
+    if bintang_pisang_epe >= 2:
+        bintang_pajak_pb1 = 0
+    else:
+        bintang_pajak_pb1 = bintang_subtotal_setelah_diskon * 5 // 100
 
-
-
-
-
-
-
+    bintang_total_bayar = bintang_subtotal_setelah_diskon + bintang_pajak_pb1 - bintang_diskon_voucher
+    return [bintang_diskon_khusus, bintang_diskon_voucher, [bintang_subtotal_setelah_diskon], [bintang_pajak_pb1, bintang_total_bayar]]
+    
 
 
 
