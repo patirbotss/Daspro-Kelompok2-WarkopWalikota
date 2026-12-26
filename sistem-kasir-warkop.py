@@ -134,5 +134,45 @@ def dzakwan_cek_voucher(dzakwan_kode_voucher, dzakwan_nama_pelanggan, dzakwan_di
           return True
       else:
           return False
+
+
+
+
+def fatir_struk(fatir_nama_pelanggan, fatir_pesanan, fatir_nama_menu, fatir_harga_menu, fatir_subtotal, fatir_diskon_khusus, fatir_diskon_voucher, fatir_subtotal_setelah_diskon, fatir_pajak, fatir_total_bayar):
+
+    garis()
+    print(f"Nama : {fatir_nama_pelanggan}")
+
+    for fatir_i in range(4):
+        if fatir_pesanan[fatir_i] > 0:
+            fatir_total_item = fatir_pesanan[fatir_i] * fatir_harga_menu[fatir_i]
+            print(f"{fatir_nama_menu[fatir_i]} x {fatir_pesanan[fatir_i]} = Rp {fatir_total_item}")
+    garis()
+    print(f"Subtotal : Rp {fatir_subtotal}")
+    print(f"Diskon khusus : Rp {fatir_diskon_khusus}")
+    print(f"Subtotal setelah diskon khusus : Rp {fatir_subtotal_setelah_diskon}")
+    print(f"Voucher Rp {fatir_diskon_voucher}")
+    print(f"Pajak : Rp {fatir_pajak}")
+    print(f"Total Bayar : Rp {fatir_total_bayar}")
+    garis()
+
+    with open("Laporan_warkop_walikota.txt", "a", encoding="utf-8") as fatir_file_laporan:
+        fatir_file_laporan.write(f"=============\n")
+        fatir_file_laporan.write(f"Pelanggan = {fatir_nama_pelanggan}\n")
+
+        for fatir_i in range(4):
+            if fatir_pesanan[fatir_i] > 0:
+                fatir_total_item = fatir_pesanan[fatir_i] * fatir_harga_menu[fatir_i]
+                fatir_file_laporan.write(
+                    f"{fatir_nama_menu[fatir_i]} x {fatir_pesanan[fatir_i]} = {fatir_total_item}\n"
+                )
+        fatir_file_laporan.write(f"SUBTOTAL = {fatir_subtotal}\n")
+        fatir_file_laporan.write(f"DISKON KHUSUS = {fatir_diskon_khusus}")
+        fatir_file_laporan.write(f"SUBTOTAL SETELAH DISKON = {fatir_subtotal_setelah_diskon}")
+        fatir_file_laporan.write(f"VOUCHER = {fatir_diskon_voucher}\n")
+        fatir_file_laporan.write(f"PB1 = {fatir_pajak}\n")
+        fatir_file_laporan.write(f"TOTAL={fatir_total_bayar}\n")
+        fatir_file_laporan.write(f"==============")
+        fatir_file_laporan.write(f" \n")
                                                         
                                                         
