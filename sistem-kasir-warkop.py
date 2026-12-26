@@ -15,6 +15,8 @@ stok = [10, 8, 5, 12]
 def garis():
   print("-------------------------------------------------------------------------------------")
 
+
+#BAGIAN 266250072	/ Mohammad Ishaq Ramadhan
 def pesanan(ishak_kode, ishak_menu, ishak_kategori, ishak_harga, ishak_stok):
   pesanan = [0,0,0,0]
   ishak_selesai = False
@@ -80,6 +82,9 @@ def pesanan(ishak_kode, ishak_menu, ishak_kategori, ishak_harga, ishak_stok):
 
   return pesanan
 
+
+#BAGIAN 266250086 / BINTANG RIZKIANSYAH
+#MENENTUKAN DISKON DARI TOTAL PORSI, VALIDITAS VOUCHER DAN PENENTUAN PAJAK 
 def bintang_diskon_biaya(bintang_subtotal, bintang_total_porsi, bintang_pisang_epe, bintang_voucher_valid):
     if bintang_total_porsi >=4: 
         bintang_diskon_khusus = 8000
@@ -101,7 +106,10 @@ def bintang_diskon_biaya(bintang_subtotal, bintang_total_porsi, bintang_pisang_e
     bintang_total_bayar = bintang_subtotal_setelah_diskon + bintang_pajak_pb1 - bintang_diskon_voucher
   
     return [bintang_diskon_khusus, bintang_diskon_voucher, [bintang_subtotal_setelah_diskon], [bintang_pajak_pb1, bintang_total_bayar]]
-    
+
+
+#BAGIAN 266250070	/ Dzakwan Jaya Aqli
+#PENGECEKAN VOUCHER PELANGGAN BERDASARKAN 8 KARAKTER, 3 NAMA AKHIR DARI PELANGGAN, 3 KARAKTER ACAK, 2 SELISIH DARI NOMOR NIM AKHIR KETUA KELOMPOK
 def dzakwan_cek_voucher(dzakwan_kode_voucher, dzakwan_nama_pelanggan, dzakwan_digit_akhir_nim):
     if len(dzakwan_kode_voucher) != 8:
         return False
@@ -137,7 +145,8 @@ def dzakwan_cek_voucher(dzakwan_kode_voucher, dzakwan_nama_pelanggan, dzakwan_di
 
 
 
-
+#BAGIAN 266250065 /	MUHAMMAD FATIR RAMADHAN
+#BAGIAN STRUK, MENGAMBIL SEMUA VARIABEL DAN DI SATUKAN DALAM BENTUK FOR DAN PRINT
 def fatir_struk(fatir_nama_pelanggan, fatir_pesanan, fatir_nama_menu, fatir_harga_menu, fatir_subtotal, fatir_diskon_khusus, fatir_diskon_voucher, fatir_subtotal_setelah_diskon, fatir_pajak, fatir_total_bayar):
 
     garis()
@@ -176,6 +185,9 @@ def fatir_struk(fatir_nama_pelanggan, fatir_pesanan, fatir_nama_menu, fatir_harg
         fatir_file_laporan.write(f" \n")
 
 
+
+# BAGIAN 266250065 / MUHAMMAD FATIR RAMADHAN
+# MENU UTAMA BERTUJUAN AGAR SEMUA PROGRAM BISA BERJALAN SECARA LINEAR
 def fatir_tutup_kasir():
     fatir_total_pendapatan = 0
     fatir_file_laporan = open("Laporan_warkop_walikota.txt", "r")
