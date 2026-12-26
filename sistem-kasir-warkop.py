@@ -174,5 +174,89 @@ def fatir_struk(fatir_nama_pelanggan, fatir_pesanan, fatir_nama_menu, fatir_harg
         fatir_file_laporan.write(f"TOTAL={fatir_total_bayar}\n")
         fatir_file_laporan.write(f"==============")
         fatir_file_laporan.write(f" \n")
+
+
+def fatir_tutup_kasir():
+    fatir_total_pendapatan = 0
+    fatir_file_laporan = open("Laporan_warkop_walikota.txt", "r")
+
+    for fatir_baris in fatir_file_laporan:
+        if fatir_baris.startswith("TOTAL="):
+            fatir_nominal = fatir_baris[6:].strip()
+            if fatir_nominal.isdigit():
+                fatir_total_pendapatan = fatir_total_pendapatan + int(fatir_nominal)
+
+    fatir_file_laporan.close()
+    print("Kasir di tutup")
+    print(f"Total Pendapatan : Rp {fatir_total_pendapatan:,.0f}")
+
+
+with open("Laporan_warkop_walikota.txt", "a") as file_awal:
+    file_awal.close()
+
+garis()
+print("SISTEM KASIR WARKOP WALIKOTA - KELOMPOK 2")
+garis()
+
+nim_ketua = input("masukkan angka NIM terakhir ketua (0-9) : ").strip()
+while len(nim_ketua) !=1 or not nim_ketua.isdigit():
+    print("masukkan tepat satu angka dari 0 sampai 9.")
+    nim_ketua = input("masukkan angka NIM terakhir ketua (0-9) : ").strip()
+digit_nim_ketua = int(nim_ketua)
+
+main_menu = True
+while main_menu == True:
+    print("MENU KASIR")
+    print("1. Transaksi pelanggan")
+    print("2. Tutup kasir")
+    user = input("Pilih menu kasir : ").strip()
+
+    if user == "1":
+        nama_pelanggan = input("Nama pelanggan : ").strip()
+        while nama_pelanggan == "":
+            print("Nama pelanggan tidak boleh kosong!")
+            nama_pelanggan = input("Nama pelanggan : ").strip()
+
+        pesanan = ishak_pesanan(kode, menu, kategori, harga, stok)
+
+        subtotal = 0
+        total_porsi = 0
+        jumlah_pisang_epe = pesanan[2]
+
+        for i in range(4):
+            subtotal = subtotal + pesanan[i] * harga[i]
+            total_porsi = total_porsi + pesanan[i]
+
+        if total_porsi == 0:
+            print("Transaksi tidak dibuat karena tidak ada pesanan yang dikonfirmasi")
+
+        else:
+            kode_voucher = input("Masukkan kode voucher(Tekan ENTER jika tidak ada) : ")
+            voucher_valid = False
+
+            if kode_voucher != "":
+                voucher_valid = dzakwan_cek_voucher(kode_voucher, nama_pelanggan, digit_nim_ketua)
+                if voucher_valid == True:
+                    print("Voucher Valid. selamat dapat potongan Rp 5.000!")
+                else:
+                    print("Voucher tidak valid.")
+                
+            hasil_biaya = bintang_diskon_biaya(subtotal, total_porsi, jumlah_pisang_epe, voucher_valid)
+            print(hasil_biaya)
+            diskon_khusus = hasil_biaya[0]
+            diskon_voucher = hasil_biaya[1]
+            subtotal_setelah_diskon = hasil_biaya[2]
+            pajak_pb1 = hasil_biaya[3]
+            total_bayar = hasil_biaya[4]
+
+            fatir_struk(nama_pelanggan, pesanan, menu, harga, subtotal, diskon_khusus, diskon_voucher, subtotal_setelah_diskon, pajak_pb1, total_bayar)
+
+    elif user == "2":
+        fatir_tutup_kasir()
+        main_menu = False
+    else:
+        print("Pilihan tidak tersedia. Masukkan 1 atau 2. ")
+
+print("Program selesai")
                                                         
                                                         
